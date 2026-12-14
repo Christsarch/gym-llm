@@ -1,0 +1,17 @@
+# Μοντέλα: μεγάλα αρχεία, αναπαράγονται από τα notebooks
+adapters/
+merged/
+gguf/
+
+# Εργαλεία τρίτων που κατεβαίνουν αυτόματα (llama.cpp)
+tools/
+
+# Αρχεία από το Kaggle και προσωρινά zip
+outputs/
+outputs.zip
+data.zip
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc

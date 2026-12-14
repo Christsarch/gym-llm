@@ -1,0 +1,1096 @@
+{
+ "model": "Qwen/Qwen3-0.6B",
+ "lang": "en",
+ "before": {
+  "task_a": [
+   {
+    "question": "4 sets of barbell bench press, 14 reps with 80 kg, did bent over row 4x10 at 40kg, did biceps curls 4x11 at 35kg",
+    "expected": "[{\"exercise\": \"bench_press\", \"sets\": 4, \"reps\": 14, \"weight_kg\": 80}, {\"exercise\": \"barbell_row\", \"sets\": 4, \"reps\": 10, \"weight_kg\": 40}, {\"exercise\": \"bicep_curl\", \"sets\": 4, \"reps\": 11, \"weight_kg\": 35}]",
+    "output": "```json\n[\n  {\n    \"set\": \"4 sets of barbell bench press\",\n    \"reps\": \"14\",\n    \"weight\": \"80 kg\",\n    \"bend-over-row\": \"4x10\",\n    \"biceps-curls\": \"4x11\",\n    \"weight\": \"35 kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did hip thrusts 3x10 at 175kg, deadlifts: 4 sets of 15, 85 kg",
+    "expected": "[{\"exercise\": \"hip_thrust\", \"sets\": 3, \"reps\": 10, \"weight_kg\": 175}, {\"exercise\": \"deadlift\", \"sets\": 4, \"reps\": 15, \"weight_kg\": 85}]",
+    "output": "```json\n[\n  {\n    \"hip thrusts\": \"3x10\",\n    \"deadlifts\": \"4 sets of 15, 85 kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "2 sets of leg extension, 13 reps with 25 kg",
+    "expected": "[{\"exercise\": \"leg_extension\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 25}]",
+    "output": "```json\n[\n  {\n    \"sets\": 2,\n    \"reps\": 13,\n    \"weight\": 25\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "hip thrusts 135 kg 2 sets x 14, parallel bar dips: 5 sets of 7, leg press machine 270 kg 2 sets x 15",
+    "expected": "[{\"exercise\": \"hip_thrust\", \"sets\": 2, \"reps\": 14, \"weight_kg\": 135}, {\"exercise\": \"dips\", \"sets\": 5, \"reps\": 7, \"weight_kg\": null}, {\"exercise\": \"leg_press\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 270}]",
+    "output": "```json\n[\n  {\n    \"Workout Description\": \"Hip Thrusts 135 kg 2 sets x 14\",\n    \"Parallel Bar Dips\": \"5 sets of 7\",\n    \"Leg Press Machine\": \"270 kg 2 sets x 15\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "3 sets of parallel bar dips, 5 reps",
+    "expected": "[{\"exercise\": \"dips\", \"sets\": 3, \"reps\": 5, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"sets\": 3,\n    \"reps\": 5\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "curls: 2 sets of 12, 20 kg",
+    "expected": "[{\"exercise\": \"bicep_curl\", \"sets\": 2, \"reps\": 12, \"weight_kg\": 20}]",
+    "output": "```json\n[\n  {\n    \"curls\": \"2 sets of 12\",\n    \"weight\": \"20 kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "2 sets of rows, 14 reps with 40 kg, 3 sets of romanian deadlifts, 14 reps with 140 kg",
+    "expected": "[{\"exercise\": \"barbell_row\", \"sets\": 2, \"reps\": 14, \"weight_kg\": 40}, {\"exercise\": \"romanian_deadlift\", \"sets\": 3, \"reps\": 14, \"weight_kg\": 140}]",
+    "output": "```json\n[\n  {\n    \"sets\": 2,\n    \"reps\": 14,\n    \"weight\": \"40 kg\"\n  },\n  {\n    \"sets\": 3,\n    \"reps\": 14,\n    \"weight\": \"140 kg\"\n  },\n  {\n    \"sets\": \"Romanian deadlifts\",\n    \"reps\": 14\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "crunches: 5 sets of 14",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 14, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"crunches\": \"5 sets of 14\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "face pulls 10 kg 2 sets x 6, face pull 35 kg 2 sets x 13, ab crunches 5 x 13",
+    "expected": "[{\"exercise\": \"face_pull\", \"sets\": 2, \"reps\": 6, \"weight_kg\": 10}, {\"exercise\": \"face_pull\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 35}, {\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 13, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"face_pull\": \"10 kg 2 sets x 6\",\n    \"face_pull\": \"35 kg 2 sets x 13\",\n    \"ab_crunches\": \"5 x 13\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "bicep curls: 5 sets of 15, 40 kg",
+    "expected": "[{\"exercise\": \"bicep_curl\", \"sets\": 5, \"reps\": 15, \"weight_kg\": 40}]",
+    "output": "```json\n[\n  {\n    \"bicep_curls\": \"5 sets of 15\",\n    \"weight\": \"40 kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did hamstring curls 5x11 at 30kg, did ab crunches 5x12, ab crunches 3 x 12",
+    "expected": "[{\"exercise\": \"leg_curl\", \"sets\": 5, \"reps\": 11, \"weight_kg\": 30}, {\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 12, \"weight_kg\": null}, {\"exercise\": \"crunch\", \"sets\": 3, \"reps\": 12, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"ab crunches\": {\n      \"number\": 5,\n      \"reps\": 11\n    },\n    \"ab crunches\": {\n      \"number\": 3,\n      \"reps\": 12\n    }\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "3 sets of side raises, 10 reps with 20 kg, shrugs 100 kg 5 sets x 6, bench press 95 kg 3 sets x 13",
+    "expected": "[{\"exercise\": \"lateral_raise\", \"sets\": 3, \"reps\": 10, \"weight_kg\": 20}, {\"exercise\": \"shrug\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 100}, {\"exercise\": \"bench_press\", \"sets\": 3, \"reps\": 13, \"weight_kg\": 95}]",
+    "output": "```json\n[\n  {\n    \"set\": \"3 sets of side raises\",\n    \"reps\": \"10\",\n    \"weight\": \"20 kg\"\n  },\n  {\n    \"set\": \"100 kg\",\n    \"reps\": \"5\",\n    \"sets\": \"1\"\n  },\n  {\n    \"set\": \"3 sets of bench press\",\n    \"reps\": \"6\",\n    \"weight\": \"95 kg\"\n  },\n  {\n    \"set\": \"3 sets of bench press\",\n    \"reps\": \"13\",\n    \"weight\": \"95 kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did side lateral raises 2x6 at 15kg",
+    "expected": "[{\"exercise\": \"lateral_raise\", \"sets\": 2, \"reps\": 6, \"weight_kg\": 15}]",
+    "output": "```json\n[\n  {\n    \"exercise\": \"side lateral raises\",\n    \"reps\": \"2x6\",\n    \"weight\": \"15kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "ab crunches 2 x 9",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 2, \"reps\": 9, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"description\": \"ab crunches 2 x 9\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "3 sets of leg extension, 6 reps with 20 kg",
+    "expected": "[{\"exercise\": \"leg_extension\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 20}]",
+    "output": "```json\n[\n  {\n    \"sets\": 3,\n    \"reps\": 6,\n    \"weight\": 20\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "3 sets of leg press, 6 reps with 225 kg",
+    "expected": "[{\"exercise\": \"leg_press\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 225}]",
+    "output": "```json\n[\n  {\n    \"sets\": 3,\n    \"reps\": 6,\n    \"weight\": 225\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "leg press 150 kg 2 sets x 15, 4 sets of barbell squat, 14 reps with 75 kg, 4 sets of face pull, 15 reps with 25 kg",
+    "expected": "[{\"exercise\": \"leg_press\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 150}, {\"exercise\": \"squat\", \"sets\": 4, \"reps\": 14, \"weight_kg\": 75}, {\"exercise\": \"face_pull\", \"sets\": 4, \"reps\": 15, \"weight_kg\": 25}]",
+    "output": "```json\n[\n  {\n    \"leg press\": {\n      \"sets\": 2,\n      \"reps\": 15,\n      \"weight\": \"150 kg\"\n    },\n    \"barbell squat\": {\n      \"sets\": 4,\n      \"reps\": 14,\n      \"weight\": \"75 kg\"\n    },\n    \"face pull\": {\n      \"sets\": 1,\n      \"reps\": 15,\n      \"weight\": \"25 kg\"\n    }\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did ab crunches 4x7",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 7, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"description\": \"did ab crunches 4x7\",\n    \"details\": \"Yes, you did 4 sets of 7 crunches.\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "bicep curls: 5 sets of 7, 35 kg, 5 sets of dips, 5 reps, did calves 4x12 at 90kg",
+    "expected": "[{\"exercise\": \"bicep_curl\", \"sets\": 5, \"reps\": 7, \"weight_kg\": 35}, {\"exercise\": \"dips\", \"sets\": 5, \"reps\": 5, \"weight_kg\": null}, {\"exercise\": \"calf_raise\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 90}]",
+    "output": "```json\n[\n  {\n    \"bicep_curls\": \"5 sets of 7\",\n    \"dips\": \"35 kg\",\n    \"calves\": \"4x12 at 90 kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did face pulls 5x9 at 35kg, barbell bench press 110 kg 5 sets x 7, 3 sets of chin ups, 5 reps",
+    "expected": "[{\"exercise\": \"face_pull\", \"sets\": 5, \"reps\": 9, \"weight_kg\": 35}, {\"exercise\": \"bench_press\", \"sets\": 5, \"reps\": 7, \"weight_kg\": 110}, {\"exercise\": \"pull_up\", \"sets\": 3, \"reps\": 5, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"face_pulls\": \"5x9 at 35kg\",\n    \"barbell_bench_press\": \"110 kg 5 sets x 7, 3 sets of chin-ups, 5 reps\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "2 sets of deadlifts, 13 reps with 180 kg",
+    "expected": "[{\"exercise\": \"deadlift\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 180}]",
+    "output": "```json\n[\n  {\n    \"sets\": 2,\n    \"reps\": 13,\n    \"weight\": 180\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did leg extension 3x9 at 60kg, did pushdown 5x6 at 10kg, pushups 2 x 13",
+    "expected": "[{\"exercise\": \"leg_extension\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 60}, {\"exercise\": \"tricep_pushdown\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 10}, {\"exercise\": \"push_up\", \"sets\": 2, \"reps\": 13, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"leg extension\": \"3x9 at 60kg\",\n    \"pushdown\": \"5x6 at 10kg\",\n    \"pushups\": \"2 x 13\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "2 sets of hamstring curls, 14 reps with 65 kg, did cable pulldown 3x5 at 35kg",
+    "expected": "[{\"exercise\": \"leg_curl\", \"sets\": 2, \"reps\": 14, \"weight_kg\": 65}, {\"exercise\": \"lat_pulldown\", \"sets\": 3, \"reps\": 5, \"weight_kg\": 35}]",
+    "output": "```json\n[\n  {\n    \"set\": \"2 sets of hamstring curls\",\n    \"reps\": \"14\",\n    \"weight\": \"65 kg\",\n    \"cable_pulldown\": \"3x5\",\n    \"weight\": \"35 kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "leg press: 3 sets of 9, 295 kg, 3 sets of barbell squat, 6 reps with 45 kg, hip thrusts: 2 sets of 9, 70 kg",
+    "expected": "[{\"exercise\": \"leg_press\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 295}, {\"exercise\": \"squat\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 45}, {\"exercise\": \"hip_thrust\", \"sets\": 2, \"reps\": 9, \"weight_kg\": 70}]",
+    "output": "```json\n[\n  {\n    \"leg press\": {\n      \"sets\": 3,\n      \"reps\": 9,\n      \"weight\": 295\n    },\n    \"barbell squat\": {\n      \"sets\": 3,\n      \"reps\": 6,\n      \"weight\": 45\n    },\n    \"hip thrusts\": {\n      \"sets\": 2,\n      \"reps\": 9,\n      \"weight\": 70\n    }\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "2 sets of cable pulldown, 14 reps with 40 kg, romanian deadlift: 5 sets of 15, 130 kg, biceps curls 20 kg 4 sets x 8",
+    "expected": "[{\"exercise\": \"lat_pulldown\", \"sets\": 2, \"reps\": 14, \"weight_kg\": 40}, {\"exercise\": \"romanian_deadlift\", \"sets\": 5, \"reps\": 15, \"weight_kg\": 130}, {\"exercise\": \"bicep_curl\", \"sets\": 4, \"reps\": 8, \"weight_kg\": 20}]",
+    "output": "```json\n[\n  {\n    \"cable_pulldown\": \"2 sets\",\n    \"reps\": \"14\",\n    \"weight\": \"40 kg\"\n  },\n  {\n    \"romanian_deadlift\": \"5 sets\",\n    \"reps\": \"15\",\n    \"weight\": \"130 kg\"\n  },\n  {\n    \"biceps_curls\": \"20 kg\",\n    \"reps\": \"4 sets\",\n    \"reps_per_set\": \"8\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "parallel bar dips 5 x 11, pullups: 3 sets of 8, did hip thrusts 5x10 at 75kg",
+    "expected": "[{\"exercise\": \"dips\", \"sets\": 5, \"reps\": 11, \"weight_kg\": null}, {\"exercise\": \"pull_up\", \"sets\": 3, \"reps\": 8, \"weight_kg\": null}, {\"exercise\": \"hip_thrust\", \"sets\": 5, \"reps\": 10, \"weight_kg\": 75}]",
+    "output": "```json\n[\n  {\n    \"parallel_bar_dips\": \"5 x 11\",\n    \"pullups\": \"3 sets of 8\",\n    \"hip_thrusts\": \"5 x 10 at 75kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "dips 3 x 10, side raises 5 kg 4 sets x 6, 5 sets of calves, 10 reps with 40 kg",
+    "expected": "[{\"exercise\": \"dips\", \"sets\": 3, \"reps\": 10, \"weight_kg\": null}, {\"exercise\": \"lateral_raise\", \"sets\": 4, \"reps\": 6, \"weight_kg\": 5}, {\"exercise\": \"calf_raise\", \"sets\": 5, \"reps\": 10, \"weight_kg\": 40}]",
+    "output": "```json\n[\n  {\n    \"dips\": \"3 x 10\",\n    \"side raises\": \"5 kg 4 sets x 6\",\n    \"calves\": \"5 sets of calves\",\n    \"reps\": \"10 reps with 40 kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "calves: 3 sets of 13, 60 kg, 3 sets of pull ups, 8 reps, shrugs 35 kg 3 sets x 5",
+    "expected": "[{\"exercise\": \"calf_raise\", \"sets\": 3, \"reps\": 13, \"weight_kg\": 60}, {\"exercise\": \"pull_up\", \"sets\": 3, \"reps\": 8, \"weight_kg\": null}, {\"exercise\": \"shrug\", \"sets\": 3, \"reps\": 5, \"weight_kg\": 35}]",
+    "output": "```json\n[\n  {\n    \"calves\": \"3 sets of 13\",\n    \"weight\": \"60 kg\",\n    \"pull-ups\": \"3 sets of 13\",\n    \"shrugs\": \"35 kg 3 sets x 5\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did bench 5x9 at 60kg, hip thrust 60 kg 5 sets x 6, face pull 25 kg 5 sets x 11",
+    "expected": "[{\"exercise\": \"bench_press\", \"sets\": 5, \"reps\": 9, \"weight_kg\": 60}, {\"exercise\": \"hip_thrust\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 60}, {\"exercise\": \"face_pull\", \"sets\": 5, \"reps\": 11, \"weight_kg\": 25}]",
+    "output": "```json\n[\n  {\n    \"bench\": \"5x9 at 60kg\",\n    \"hip thrust\": \"60 kg 5 sets x 6\",\n    \"face pull\": \"25 kg 5 sets x 11\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did crunches 5x15",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 15, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"description\": \"did crunches 5x15\",\n    \"details\": \"Crunches 5 sets of 15 repetitions each.\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did hamstring curls 2x10 at 45kg, 3 sets of barbell squat, 9 reps with 80 kg, pushdown: 4 sets of 5, 15 kg",
+    "expected": "[{\"exercise\": \"leg_curl\", \"sets\": 2, \"reps\": 10, \"weight_kg\": 45}, {\"exercise\": \"squat\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 80}, {\"exercise\": \"tricep_pushdown\", \"sets\": 4, \"reps\": 5, \"weight_kg\": 15}]",
+    "output": "```json\n[\n  {\n    \"set\": \"Hamstring Curls\",\n    \"reps\": \"2x10\",\n    \"weight\": \"45kg\",\n    \"sets\": \"2\",\n    \"pushdown\": \"4\",\n    \"reps_per_set\": \"5\",\n    \"weight_per_set\": \"15kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "side raises: 2 sets of 12, 15 kg, face pull: 4 sets of 12, 40 kg, barbell row 65 kg 5 sets x 6",
+    "expected": "[{\"exercise\": \"lateral_raise\", \"sets\": 2, \"reps\": 12, \"weight_kg\": 15}, {\"exercise\": \"face_pull\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 40}, {\"exercise\": \"barbell_row\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 65}]",
+    "output": "```json\n[\n  {\n    \"side raises\": \"2 sets of 12, 15 kg\",\n    \"face pull\": \"4 sets of 12, 40 kg\",\n    \"barbell row\": \"65 kg, 5 sets x 6\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "shoulder press: 3 sets of 12, 65 kg, 4 sets of leg curl, 8 reps with 80 kg, parallel bar dips 2 x 8",
+    "expected": "[{\"exercise\": \"shoulder_press\", \"sets\": 3, \"reps\": 12, \"weight_kg\": 65}, {\"exercise\": \"leg_curl\", \"sets\": 4, \"reps\": 8, \"weight_kg\": 80}, {\"exercise\": \"dips\", \"sets\": 2, \"reps\": 8, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"shoulder_press\": \"3 sets of 12\",\n    \"leg_curl\": \"4 sets of 8 reps with 80 kg\"\n  },\n  {\n    \"parallel_bar_dips\": \"2 x 8\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did shoulder press 4x8 at 35kg, 5 sets of shoulder press, 5 reps with 20 kg, rows 60 kg 2 sets x 13",
+    "expected": "[{\"exercise\": \"shoulder_press\", \"sets\": 4, \"reps\": 8, \"weight_kg\": 35}, {\"exercise\": \"shoulder_press\", \"sets\": 5, \"reps\": 5, \"weight_kg\": 20}, {\"exercise\": \"barbell_row\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 60}]",
+    "output": "```json\n[\n  {\n    \"shoulder_press\": \"4x8 at 35kg\",\n    \"sets\": 5,\n    \"reps\": 5,\n    \"weight\": 20\n  },\n  {\n    \"rows\": \"60 kg 2 sets x 13\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "5 sets of leg extensions, 5 reps with 75 kg, triceps extensions: 3 sets of 9, 10 kg",
+    "expected": "[{\"exercise\": \"leg_extension\", \"sets\": 5, \"reps\": 5, \"weight_kg\": 75}, {\"exercise\": \"tricep_pushdown\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 10}]",
+    "output": "```json\n[\n  {\n    \"set\": \"5 sets of leg extensions\",\n    \"reps\": \"5\",\n    \"weight\": \"75 kg\"\n  },\n  {\n    \"set\": \"3 sets of triceps extensions\",\n    \"reps\": \"10\",\n    \"weight\": \"10 kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did deadlift 4x6 at 140kg",
+    "expected": "[{\"exercise\": \"deadlift\", \"sets\": 4, \"reps\": 6, \"weight_kg\": 140}]",
+    "output": "```json\n[\n  {\n    \"exercise\": \"deadlift\",\n    \"reps\": \"4x6\",\n    \"weight\": \"140kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "barbell shrugs: 5 sets of 5, 30 kg, did lateral raises 2x12 at 15kg",
+    "expected": "[{\"exercise\": \"shrug\", \"sets\": 5, \"reps\": 5, \"weight_kg\": 30}, {\"exercise\": \"lateral_raise\", \"sets\": 2, \"reps\": 12, \"weight_kg\": 15}]",
+    "output": "```json\n[\n  {\n    \"set\": \"5 sets of 5\",\n    \"weight\": \"30 kg\",\n    \"lateral_rises\": [\n      {\n        \"count\": \"2x12\",\n        \"weight\": \"15 kg\"\n      }\n    ]\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did crunches 5x14, did calf raises 2x11 at 25kg",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 14, \"weight_kg\": null}, {\"exercise\": \"calf_raise\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 25}]",
+    "output": "```json\n[\n  {\n    \"workout\": \"Crunches 5x14\",\n    \"reps\": \"14\"\n  },\n  {\n    \"workout\": \"Calf Raises 2x11 at 25kg\",\n    \"reps\": \"11\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "hamstring curls: 5 sets of 12, 60 kg",
+    "expected": "[{\"exercise\": \"leg_curl\", \"sets\": 5, \"reps\": 12, \"weight_kg\": 60}]",
+    "output": "```json\n[\n  {\n    \"set\": \"hamstring curls\",\n    \"number_of_sets\": \"5\",\n    \"number_of_reps\": \"12\",\n    \"weight\": \"60 kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "dips: 2 sets of 9, did barbell shrugs 4x11 at 65kg, barbell row: 5 sets of 15, 55 kg",
+    "expected": "[{\"exercise\": \"dips\", \"sets\": 2, \"reps\": 9, \"weight_kg\": null}, {\"exercise\": \"shrug\", \"sets\": 4, \"reps\": 11, \"weight_kg\": 65}, {\"exercise\": \"barbell_row\", \"sets\": 5, \"reps\": 15, \"weight_kg\": 55}]",
+    "output": "```json\n[\n  {\n    \"dips\": 2,\n    \"did barbell shrugs\": \"4x11 at 65kg\",\n    \"barbell row\": \"5 sets of 15, 55 kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did leg press machine 2x5 at 255kg, did deadlifts 3x9 at 170kg",
+    "expected": "[{\"exercise\": \"leg_press\", \"sets\": 2, \"reps\": 5, \"weight_kg\": 255}, {\"exercise\": \"deadlift\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 170}]",
+    "output": "```json\n[\n  {\n    \"leg_press_machine_2x5\": {\n      \"weight\": \"255 kg\",\n      \"reps\": \"2\"\n    },\n    \"deadlifts_3x9\": {\n      \"weight\": \"170 kg\",\n      \"reps\": \"3\"\n    }\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "4 sets of ab crunches, 14 reps, did calf raises 4x5 at 95kg",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 14, \"weight_kg\": null}, {\"exercise\": \"calf_raise\", \"sets\": 4, \"reps\": 5, \"weight_kg\": 95}]",
+    "output": "```json\n[\n  {\n    \"set\": \"4 sets of ab crunches\",\n    \"reps\": \"14\"\n  },\n  {\n    \"set\": \"Calf raises\",\n    \"reps\": \"4x5\",\n    \"weight\": \"95kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "3 sets of triceps extensions, 5 reps with 40 kg, 3 sets of pushups, 15 reps",
+    "expected": "[{\"exercise\": \"tricep_pushdown\", \"sets\": 3, \"reps\": 5, \"weight_kg\": 40}, {\"exercise\": \"push_up\", \"sets\": 3, \"reps\": 15, \"weight_kg\": null}]",
+    "output": "```json\n[\n  \"3 sets of triceps extensions\",\n  \"5 reps with 40 kg\",\n  \"3 sets of pushups\",\n  \"15 reps\"\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did cable pulldown 2x11 at 75kg, crunches: 4 sets of 15",
+    "expected": "[{\"exercise\": \"lat_pulldown\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 75}, {\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 15, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"cable_pulldown\": \"2x11\",\n    \"kg\": \"75\",\n    \"sets\": \"4\",\n    \"crunches\": \"15\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "hip thrusts 160 kg 5 sets x 9, did crunches 3x8, 5 sets of biceps curls, 10 reps with 30 kg",
+    "expected": "[{\"exercise\": \"hip_thrust\", \"sets\": 5, \"reps\": 9, \"weight_kg\": 160}, {\"exercise\": \"crunch\", \"sets\": 3, \"reps\": 8, \"weight_kg\": null}, {\"exercise\": \"bicep_curl\", \"sets\": 5, \"reps\": 10, \"weight_kg\": 30}]",
+    "output": "```json\n[\n  {\n    \"hip thrusts\": \"160 kg, 5 sets, 9 reps\",\n    \"crunches\": \"3 sets, 8 reps\",\n    \"biceps curls\": \"5 sets, 10 reps\",\n    \"30 kg\": \"10 reps\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "pull ups: 5 sets of 5",
+    "expected": "[{\"exercise\": \"pull_up\", \"sets\": 5, \"reps\": 5, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"set\": \"5\",\n    \"rep\": \"5\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "side raises: 4 sets of 5, 5 kg, 5 sets of chin ups, 6 reps, hip thrusts: 5 sets of 12, 110 kg",
+    "expected": "[{\"exercise\": \"lateral_raise\", \"sets\": 4, \"reps\": 5, \"weight_kg\": 5}, {\"exercise\": \"pull_up\", \"sets\": 5, \"reps\": 6, \"weight_kg\": null}, {\"exercise\": \"hip_thrust\", \"sets\": 5, \"reps\": 12, \"weight_kg\": 110}]",
+    "output": "```json\n[\n  {\n    \"side raises\": \"4 sets of 5, 5 kg\",\n    \"chin ups\": \"5 sets of 12, 110 kg\",\n    \"hip thrusts\": \"6 reps\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "2 sets of face pulls, 13 reps with 30 kg",
+    "expected": "[{\"exercise\": \"face_pull\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 30}]",
+    "output": "```json\n[\n  {\n    \"sets\": 2,\n    \"reps\": 13,\n    \"weight\": 30\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "5 sets of side raises, 14 reps with 5 kg, 3 sets of face pull, 12 reps with 15 kg, bicep curls: 4 sets of 8, 25 kg",
+    "expected": "[{\"exercise\": \"lateral_raise\", \"sets\": 5, \"reps\": 14, \"weight_kg\": 5}, {\"exercise\": \"face_pull\", \"sets\": 3, \"reps\": 12, \"weight_kg\": 15}, {\"exercise\": \"bicep_curl\", \"sets\": 4, \"reps\": 8, \"weight_kg\": 25}]",
+    "output": "```json\n[\n  \"5 sets of side raises, 14 reps with 5 kg\",\n  \"3 sets of face pull, 12 reps with 15 kg\",\n  \"4 sets of bicep curls, 8 reps with 25 kg\"\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "pushups 5 x 8, did lunges 5x9 at 45kg",
+    "expected": "[{\"exercise\": \"push_up\", \"sets\": 5, \"reps\": 8, \"weight_kg\": null}, {\"exercise\": \"lunge\", \"sets\": 5, \"reps\": 9, \"weight_kg\": 45}]",
+    "output": "```json\n[\n  {\n    \"pushups\": \"5 x 8\",\n    \"lungs\": \"5x9\",\n    \"weight\": \"45kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did parallel bar dips 5x7, push ups 5 x 5, walking lunges 30 kg 5 sets x 14",
+    "expected": "[{\"exercise\": \"dips\", \"sets\": 5, \"reps\": 7, \"weight_kg\": null}, {\"exercise\": \"push_up\", \"sets\": 5, \"reps\": 5, \"weight_kg\": null}, {\"exercise\": \"lunge\", \"sets\": 5, \"reps\": 14, \"weight_kg\": 30}]",
+    "output": "```json\n[\n  {\n    \"exercise\": \"parallel bar dips\",\n    \"reps\": \"5x7\"\n  },\n  {\n    \"exercise\": \"push ups\",\n    \"reps\": \"5x5\"\n  },\n  {\n    \"exercise\": \"walking lunges\",\n    \"reps\": \"30 kg 5 sets x 14\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "shoulder press 45 kg 4 sets x 9",
+    "expected": "[{\"exercise\": \"shoulder_press\", \"sets\": 4, \"reps\": 9, \"weight_kg\": 45}]",
+    "output": "```json\n[\n  {\n    \"exercise\": \"shoulder press\",\n    \"weight\": \"45 kg\",\n    \"sets\": 4,\n    \"reps\": 9\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "hip thrust 75 kg 4 sets x 11, 5 sets of lunges, 12 reps with 55 kg",
+    "expected": "[{\"exercise\": \"hip_thrust\", \"sets\": 4, \"reps\": 11, \"weight_kg\": 75}, {\"exercise\": \"lunge\", \"sets\": 5, \"reps\": 12, \"weight_kg\": 55}]",
+    "output": "```json\n[\n  {\n    \"hip thrust\": \"75 kg, 4 sets, 11 reps\",\n    \"lunges\": \"5 sets, 12 reps, 55 kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "cable pulldown: 4 sets of 12, 65 kg, hamstring curls: 4 sets of 12, 40 kg, 2 sets of biceps curls, 8 reps with 20 kg",
+    "expected": "[{\"exercise\": \"lat_pulldown\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 65}, {\"exercise\": \"leg_curl\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 40}, {\"exercise\": \"bicep_curl\", \"sets\": 2, \"reps\": 8, \"weight_kg\": 20}]",
+    "output": "```json\n[\n  {\n    \"cable_pulldown\": {\n      \"sets\": 4,\n      \"reps\": 12,\n      \"weight\": 65\n    },\n    \"hamstring_curls\": {\n      \"sets\": 4,\n      \"reps\": 12,\n      \"weight\": 40\n    },\n    \"biceps_curls\": {\n      \"sets\": 2,\n      \"reps\": 8,\n      \"weight\": 20\n    }\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did deadlift 3x9 at 75kg, 3 sets of calves, 13 reps with 120 kg",
+    "expected": "[{\"exercise\": \"deadlift\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 75}, {\"exercise\": \"calf_raise\", \"sets\": 3, \"reps\": 13, \"weight_kg\": 120}]",
+    "output": "```json\n[\n  {\n    \"set\": \"deadlift\",\n    \"reps\": 3,\n    \"kg\": 9,\n    \"sets\": 3,\n    \"calves\": 13,\n    \"weight\": 120\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did ab crunches 2x12, romanian deadlifts 140 kg 2 sets x 15, crunches 4 x 5",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 2, \"reps\": 12, \"weight_kg\": null}, {\"exercise\": \"romanian_deadlift\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 140}, {\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 5, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"ab crunches\": \"2x12\",\n    \"romanian deadlifts\": \"140 kg 2 sets x 15\"\n  },\n  {\n    \"ab crunches\": \"4x5\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did walking lunges 5x6 at 35kg, did squats 2x15 at 90kg, did pull ups 4x12",
+    "expected": "[{\"exercise\": \"lunge\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 35}, {\"exercise\": \"squat\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 90}, {\"exercise\": \"pull_up\", \"sets\": 4, \"reps\": 12, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"exercise\": \"walking lunges\",\n    \"reps\": \"5x6\",\n    \"weight\": \"35kg\"\n  },\n  {\n    \"exercise\": \"squats\",\n    \"reps\": \"2x15\",\n    \"weight\": \"90kg\"\n  },\n  {\n    \"exercise\": \"pull ups\",\n    \"reps\": \"4x12\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "2 sets of barbell bench press, 12 reps with 75 kg",
+    "expected": "[{\"exercise\": \"bench_press\", \"sets\": 2, \"reps\": 12, \"weight_kg\": 75}]",
+    "output": "```json\n[\n  {\n    \"sets\": 2,\n    \"reps\": 12,\n    \"weight\": 75\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "shoulder press 55 kg 3 sets x 5",
+    "expected": "[{\"exercise\": \"shoulder_press\", \"sets\": 3, \"reps\": 5, \"weight_kg\": 55}]",
+    "output": "```json\n[\n  {\n    \"exercise\": \"shoulder press\",\n    \"weight\": 55,\n    \"sets\": 3,\n    \"reps\": 5\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did ab crunches 4x9, did squats 5x13 at 155kg",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 9, \"weight_kg\": null}, {\"exercise\": \"squat\", \"sets\": 5, \"reps\": 13, \"weight_kg\": 155}]",
+    "output": "```json\n[\n  {\n    \"ab_crunches\": \"4x9\",\n    \"squats\": \"5x13\",\n    \"weight\": \"155kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "pushdown 50 kg 4 sets x 13, leg extension: 2 sets of 11, 75 kg",
+    "expected": "[{\"exercise\": \"tricep_pushdown\", \"sets\": 4, \"reps\": 13, \"weight_kg\": 50}, {\"exercise\": \"leg_extension\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 75}]",
+    "output": "```json\n[\n  {\n    \"pushdown\": \"50 kg\",\n    \"sets\": 4,\n    \"reps\": 13\n  },\n  {\n    \"leg extension\": \"75 kg\",\n    \"sets\": 2,\n    \"reps\": 11\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "lat pulldown 35 kg 3 sets x 6, RDL 75 kg 4 sets x 12",
+    "expected": "[{\"exercise\": \"lat_pulldown\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 35}, {\"exercise\": \"romanian_deadlift\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 75}]",
+    "output": "```json\n[\n  {\n    \"lat\": \"pulldown\",\n    \"kg\": \"35\",\n    \"sets\": \"3\",\n    \"rdl\": \"75\",\n    \"sets\": \"4\",\n    \"rld\": \"12\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "3 sets of leg extensions, 6 reps with 65 kg, cable pulldown: 2 sets of 9, 40 kg, 5 sets of pushups, 13 reps",
+    "expected": "[{\"exercise\": \"leg_extension\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 65}, {\"exercise\": \"lat_pulldown\", \"sets\": 2, \"reps\": 9, \"weight_kg\": 40}, {\"exercise\": \"push_up\", \"sets\": 5, \"reps\": 13, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"set\": \"leg extensions\",\n    \"reps\": 6,\n    \"weight\": 65\n  },\n  {\n    \"set\": \"cable pulldown\",\n    \"reps\": 2,\n    \"weight\": 40\n  },\n  {\n    \"set\": \"pushups\",\n    \"reps\": 5\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "did biceps curls 5x13 at 20kg",
+    "expected": "[{\"exercise\": \"bicep_curl\", \"sets\": 5, \"reps\": 13, \"weight_kg\": 20}]",
+    "output": "```json\n[\n  {\n    \"workout\": \"did biceps curls 5x13 at 20kg\",\n    \"details\": \"Biceps curls performed 5 sets of 13 repetitions at a weight of 20 kg.\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "dips: 4 sets of 5",
+    "expected": "[{\"exercise\": \"dips\", \"sets\": 4, \"reps\": 5, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"dips\": \"4 sets of 5\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "shrugs: 2 sets of 15, 25 kg, leg extension: 4 sets of 7, 25 kg, did dips 3x8",
+    "expected": "[{\"exercise\": \"shrug\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 25}, {\"exercise\": \"leg_extension\", \"sets\": 4, \"reps\": 7, \"weight_kg\": 25}, {\"exercise\": \"dips\", \"sets\": 3, \"reps\": 8, \"weight_kg\": null}]",
+    "output": "```json\n[\n  {\n    \"shrugs\": \"2 sets of 15, 25 kg\",\n    \"leg extension\": \"4 sets of 7, 25 kg\",\n    \"dips\": \"3x8\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "leg press 90 kg 3 sets x 9, did leg extensions 5x8 at 65kg, did lateral raises 4x12 at 15kg",
+    "expected": "[{\"exercise\": \"leg_press\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 90}, {\"exercise\": \"leg_extension\", \"sets\": 5, \"reps\": 8, \"weight_kg\": 65}, {\"exercise\": \"lateral_raise\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 15}]",
+    "output": "```json\n[\n  {\n    \"leg press\": {\n      \"kg\": 90,\n      \"sets\": 3,\n      \"reps\": 9\n    },\n    \"leg extensions\": {\n      \"kg\": 65,\n      \"sets\": 1,\n      \"reps\": 8\n    },\n    \"lateral raises\": {\n      \"kg\": 15,\n      \"sets\": 4,\n      \"reps\": 12\n    }\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "leg extension: 2 sets of 11, 70 kg",
+    "expected": "[{\"exercise\": \"leg_extension\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 70}]",
+    "output": "```json\n[\n  {\n    \"leg_extension\": \"2 sets of 11, 70 kg\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "3 sets of rows, 6 reps with 75 kg, hip thrust: 4 sets of 13, 105 kg, deadlifts 190 kg 2 sets x 11",
+    "expected": "[{\"exercise\": \"barbell_row\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 75}, {\"exercise\": \"hip_thrust\", \"sets\": 4, \"reps\": 13, \"weight_kg\": 105}, {\"exercise\": \"deadlift\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 190}]",
+    "output": "```json\n[\n  {\n    \"set\": \"3 sets of rows\",\n    \"reps\": \"6\",\n    \"weight\": \"75 kg\"\n  },\n  {\n    \"set\": \"4 sets of hip thrust\",\n    \"reps\": \"13\",\n    \"weight\": \"105 kg\"\n  },\n  {\n    \"set\": \"2 sets of deadlifts\",\n    \"reps\": \"190 kg\",\n    \"sets\": \"2\"\n  }\n]\n```",
+    "correct": false
+   },
+   {
+    "question": "cable pulldown: 3 sets of 11, 25 kg, did standing calf raises 5x11 at 120kg, calves: 3 sets of 13, 110 kg",
+    "expected": "[{\"exercise\": \"lat_pulldown\", \"sets\": 3, \"reps\": 11, \"weight_kg\": 25}, {\"exercise\": \"calf_raise\", \"sets\": 5, \"reps\": 11, \"weight_kg\": 120}, {\"exercise\": \"calf_raise\", \"sets\": 3, \"reps\": 13, \"weight_kg\": 110}]",
+    "output": "```json\n[\n  {\n    \"cable_pulldown\": {\n      \"sets\": 3,\n      \"kg\": 11,\n      \"description\": \"did standing calf raises 5x11 at 120kg\"\n    },\n    \"calves\": {\n      \"sets\": 3,\n      \"kg\": 110\n    }\n  }\n]\n```",
+    "correct": false
+   }
+  ],
+  "task_b": [
+   {
+    "question": "muscles for bench",
+    "expected": "Primary muscles: chest\nSecondary muscles: triceps, front deltoids",
+    "output": "The muscles that work during a bench press are:\n\n- **Biceps brachii**  \n- **Triceps brachii**  \n- **Deltoid** (upper back)  \n- **Latissimus dorsi** (lower back)  \n- **Rhomboids** (upper back)  \n- **Serratus anterior** (upper back)  \n- **Serratus posterior interius** (upper back)  \n- **Triceps brachialis** (upper arm)  \n- **Biceps curl** (upper arm)  \n- **Dorsolateral latissimus dorsi** (lower back)  \n- **Dorsal intermuscularis** (lower back)  \n\nLet me know if you need help with a specific exercise!",
+    "correct": false
+   },
+   {
+    "question": "biceps curls",
+    "expected": "Primary muscles: biceps\nSecondary muscles: forearms",
+    "output": "The biceps curls work with the **biceps muscle**.",
+    "correct": false
+   },
+   {
+    "question": "Which muscles does the exercise \"standing calf raises\" work?",
+    "expected": "Primary muscles: calves\nSecondary muscles: none significant",
+    "output": "The exercise \"standing calf raises\" works the **calves**. Specifically, it targets the **calamus** (the upper part of the calf muscle) and the **calvus** (the lower part of the calf muscle).",
+    "correct": false
+   },
+   {
+    "question": "barbell squat: what does it train?",
+    "expected": "Primary muscles: quadriceps, glutes\nSecondary muscles: hamstrings, lower back",
+    "output": "The barbell squat is a compound exercise that trains the **quadriceps, hamstrings, glutes, and core** muscles. It primarily targets the **quadriceps** (the front thigh muscles) and the **hamstrings** (the back thigh muscles), as well as the **glutes** and **core**.",
+    "correct": false
+   },
+   {
+    "question": "Which muscles does the exercise \"leg press\" work?",
+    "expected": "Primary muscles: quadriceps\nSecondary muscles: glutes",
+    "output": "The \"leg press\" exercise primarily works the **leg muscles**. Specifically, it targets:\n\n- **Gluteus Medius**  \n- **Gluteus Maximus**  \n- **Tensor Fascia Lata** (the lateral fascia of the thigh)  \n- **Soleus** (the soleus muscle, which is part of the calf muscles)\n\nIt also engages the **quadriceps** (the upper leg muscles) and the **hip flexors**.",
+    "correct": false
+   },
+   {
+    "question": "biceps curls: what does it train?",
+    "expected": "Primary muscles: biceps\nSecondary muscles: forearms",
+    "output": "The biceps curls are primarily trained to strengthen the **upper back muscles** (specifically the **trapezius** and **rhomboid muscles**) and the **upper back and shoulder muscles**. They also help improve **upper body strength** and **arm flexibility**.",
+    "correct": false
+   },
+   {
+    "question": "dips: what does it train?",
+    "expected": "Primary muscles: triceps, chest\nSecondary muscles: front deltoids",
+    "output": "Dips are primarily trained to strengthen the **triceps brachii** (upper arm muscles) and the **triceps extensors** (upper arm muscles). They also help improve **arm strength** and **arm flexibility**.",
+    "correct": false
+   },
+   {
+    "question": "Which muscles does the exercise \"bicep curls\" work?",
+    "expected": "Primary muscles: biceps\nSecondary muscles: forearms",
+    "output": "The exercise \"bicep curls\" primarily works the **biceps brachii**.",
+    "correct": false
+   },
+   {
+    "question": "dips",
+    "expected": "Primary muscles: triceps, chest\nSecondary muscles: front deltoids",
+    "output": "Dips are primarily worked by the **trapezius muscle** and the **deltoid muscle**. The trapezius muscle is responsible for the movement of the shoulder, while the deltoid muscle helps stabilize the shoulder joint.",
+    "correct": false
+   },
+   {
+    "question": "pull ups",
+    "expected": "Primary muscles: lats\nSecondary muscles: biceps, mid back",
+    "output": "The muscles that work during a pull-up are:\n\n- **Biceps curl** (upper arm)\n- **Triceps brachii** (upper arm)\n- **Shoulder muscles** (shoulder and upper arm)\n- **Back muscles** (upper back)\n- **Core muscles** (core support)\n\nThese muscles work together to pull your body up the incline.",
+    "correct": false
+   },
+   {
+    "question": "shoulder press: what does it train?",
+    "expected": "Primary muscles: deltoids\nSecondary muscles: triceps",
+    "output": "The **shoulder press** is a compound exercise that trains the **shoulder muscles**. It primarily targets the **supraspinatus**, **teres major**, **teres minor**, **biceps curl**, and **deltoids**. It also works the **trapezius** and **rotator cuff muscles**.",
+    "correct": false
+   },
+   {
+    "question": "Which muscles does the exercise \"deadlifts\" work?",
+    "expected": "Primary muscles: hamstrings, glutes, lower back\nSecondary muscles: trapezius, forearms",
+    "output": "The exercise \"deadlifts\" (also known as the **deadlift** or **deadlift press**) primarily works the **lower back, glutes, hamstrings, and quadriceps**. Here's a breakdown:\n\n- **Lower back**: The trapezius and rhomboid muscles.\n- **Glutes**: The gluteus maximus and other gluteal muscles.\n- **Hamstrings**: The hamstrings.\n- **Quadriceps**: The rectus femoris and other thigh muscles.\n\nThis exercise is commonly used to strengthen the lower back and core, and it helps improve posture and stability.",
+    "correct": false
+   },
+   {
+    "question": "leg curl",
+    "expected": "Primary muscles: hamstrings\nSecondary muscles: calves",
+    "output": "The leg curl is primarily worked by the **leg muscles**. Specifically, it involves the **calamus (calamus muscle)** and the **gluteus medius**. These muscles are responsible for the movement of the leg, allowing the curl to be performed.",
+    "correct": false
+   },
+   {
+    "question": "muscles for deadlifts",
+    "expected": "Primary muscles: hamstrings, glutes, lower back\nSecondary muscles: trapezius, forearms",
+    "output": "The muscles used in a deadlift are:\n\n1. **Gluteus Pectus**  \n2. **Gluteus Medius**  \n3. **Gluteus Medius** (repeated)  \n4. **Gluteus Medius**  \n5. **Gluteus Medius**  \n6. **Gluteus Medius**  \n7. **Gluteus Medius**  \n8. **Gluteus Medius**  \n9. **Gluteus Medius**  \n10. **Gluteus Medius**  \n\n**Note:** The muscles are often listed as **Gluteus Medius**, **Gluteus Medius**, and **Gluteus Pectus**.",
+    "correct": false
+   },
+   {
+    "question": "deadlifts",
+    "expected": "Primary muscles: hamstrings, glutes, lower back\nSecondary muscles: trapezius, forearms",
+    "output": "Deadlifts primarily work the **triceps, biceps, hamstrings, and lower back** muscles. The specific muscles involved are:\n\n- **Triceps brachii** (upper arm)\n- **Biceps brachii** (upper arm)\n- **Hamstrings** (lower back)\n- **Lower back muscles** (specifically the latissimus dorsi and erector spinae)\n\nThese muscles help in the movement and stability of the lower back during the deadlift.",
+    "correct": false
+   },
+   {
+    "question": "muscles for hip thrust",
+    "expected": "Primary muscles: glutes\nSecondary muscles: hamstrings",
+    "output": "The muscles involved in a **hip thrust** (also known as a **hip thrust press**) are:\n\n- **Gluteus medius**  \n- **Gluteus maximus**  \n- **Tensor fascia lata**  \n- **Tensor fascia latae lattis**  \n- **Tensor fascia latae capitis**  \n- **Tensor fascia latae capitis lateralis**  \n- **Tensor fascia latae capitis** (repeated for clarity)\n\nThese muscles work together to lift the leg and stabilize the hip during the thrust motion.",
+    "correct": false
+   },
+   {
+    "question": "muscles for squat",
+    "expected": "Primary muscles: quadriceps, glutes\nSecondary muscles: hamstrings, lower back",
+    "output": "The muscles that work during a squat are:\n\n- **Quadriceps** (the front thigh muscles)\n- **Gluteus maximus** (the back thigh muscles)\n- **Hamstrings** (the middle thigh muscles)\n- **Sternocleidocostalis** (the upper back muscles)\n- **Soleus** (the soleus muscle, which is part of the calf muscles)\n\nThese muscles work together to lift and lower the weight during the squat.",
+    "correct": false
+   },
+   {
+    "question": "muscles for standing calf raises",
+    "expected": "Primary muscles: calves\nSecondary muscles: none significant",
+    "output": "The muscles used in a standing calf raise (also known as a calf raise) are:\n\n- **Gluteus maximus** – responsible for the final movement of the calf.\n- **Adductor longus** – helps in the extension of the calf.\n- **Adductor magnus** – also involved in the extension of the calf.\n- **Biceps femoris** – assists in the extension of the calf.\n- **Tibialis anterior** – helps in the extension of the calf.\n- **Tibialis posterior** – also contributes to the extension of the calf.\n\nThese muscles work together to lift the calf up while standing.",
+    "correct": false
+   },
+   {
+    "question": "muscles for hamstring curls",
+    "expected": "Primary muscles: hamstrings\nSecondary muscles: calves",
+    "output": "The muscles involved in a **hamstring curl** are:\n\n- **Hamstrings** (specifically the **triceps surae** muscles): These muscles are responsible for the movement of the hamstrings during the curl. They include the **triceps brachii**, **biceps femoris**, and **semitendinosus**.\n\nSo, the muscles for a hamstring curl are the **triceps surae** muscles.",
+    "correct": false
+   },
+   {
+    "question": "curls",
+    "expected": "Primary muscles: biceps\nSecondary muscles: forearms",
+    "output": "The muscles that work during a **curl** (a common exercise, often performed on a barbell or dumbbell) include:\n\n- **Deltoids** (upper back muscles)\n- **Triceps brachii** (upper arm muscles)\n- **Biceps brachii** (upper arm muscles)\n- **Forearm muscles** (tendons and ligaments)\n\nThese muscles work together to lift and pull the arm up.",
+    "correct": false
+   }
+  ]
+ },
+ "after": {
+  "task_a": [
+   {
+    "question": "4 sets of barbell bench press, 14 reps with 80 kg, did bent over row 4x10 at 40kg, did biceps curls 4x11 at 35kg",
+    "expected": "[{\"exercise\": \"bench_press\", \"sets\": 4, \"reps\": 14, \"weight_kg\": 80}, {\"exercise\": \"barbell_row\", \"sets\": 4, \"reps\": 10, \"weight_kg\": 40}, {\"exercise\": \"bicep_curl\", \"sets\": 4, \"reps\": 11, \"weight_kg\": 35}]",
+    "output": "[{\"exercise\": \"bench_press\", \"sets\": 4, \"reps\": 14, \"weight_kg\": 80}, {\"exercise\": \"barbell_row\", \"sets\": 4, \"reps\": 10, \"weight_kg\": 40}, {\"exercise\": \"bicep_curl\", \"sets\": 4, \"reps\": 11, \"weight_kg\": 35}]",
+    "correct": true
+   },
+   {
+    "question": "did hip thrusts 3x10 at 175kg, deadlifts: 4 sets of 15, 85 kg",
+    "expected": "[{\"exercise\": \"hip_thrust\", \"sets\": 3, \"reps\": 10, \"weight_kg\": 175}, {\"exercise\": \"deadlift\", \"sets\": 4, \"reps\": 15, \"weight_kg\": 85}]",
+    "output": "[{\"exercise\": \"hip_thrust\", \"sets\": 3, \"reps\": 10, \"weight_kg\": 175}, {\"exercise\": \"deadlift\", \"sets\": 4, \"reps\": 15, \"weight_kg\": 85}]",
+    "correct": true
+   },
+   {
+    "question": "2 sets of leg extension, 13 reps with 25 kg",
+    "expected": "[{\"exercise\": \"leg_extension\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 25}]",
+    "output": "[{\"exercise\": \"leg_extension\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 25}]",
+    "correct": true
+   },
+   {
+    "question": "hip thrusts 135 kg 2 sets x 14, parallel bar dips: 5 sets of 7, leg press machine 270 kg 2 sets x 15",
+    "expected": "[{\"exercise\": \"hip_thrust\", \"sets\": 2, \"reps\": 14, \"weight_kg\": 135}, {\"exercise\": \"dips\", \"sets\": 5, \"reps\": 7, \"weight_kg\": null}, {\"exercise\": \"leg_press\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 270}]",
+    "output": "[{\"exercise\": \"hip_thrust\", \"sets\": 2, \"reps\": 14, \"weight_kg\": 135}, {\"exercise\": \"dips\", \"sets\": 5, \"reps\": 7, \"weight_kg\": null}, {\"exercise\": \"leg_press\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 270}]",
+    "correct": true
+   },
+   {
+    "question": "3 sets of parallel bar dips, 5 reps",
+    "expected": "[{\"exercise\": \"dips\", \"sets\": 3, \"reps\": 5, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"dips\", \"sets\": 3, \"reps\": 5, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "curls: 2 sets of 12, 20 kg",
+    "expected": "[{\"exercise\": \"bicep_curl\", \"sets\": 2, \"reps\": 12, \"weight_kg\": 20}]",
+    "output": "[{\"exercise\": \"bicep_curl\", \"sets\": 2, \"reps\": 12, \"weight_kg\": 20}]",
+    "correct": true
+   },
+   {
+    "question": "2 sets of rows, 14 reps with 40 kg, 3 sets of romanian deadlifts, 14 reps with 140 kg",
+    "expected": "[{\"exercise\": \"barbell_row\", \"sets\": 2, \"reps\": 14, \"weight_kg\": 40}, {\"exercise\": \"romanian_deadlift\", \"sets\": 3, \"reps\": 14, \"weight_kg\": 140}]",
+    "output": "[{\"exercise\": \"barbell_row\", \"sets\": 2, \"reps\": 14, \"weight_kg\": 40}, {\"exercise\": \"romanian_deadlift\", \"sets\": 3, \"reps\": 14, \"weight_kg\": 140}]",
+    "correct": true
+   },
+   {
+    "question": "crunches: 5 sets of 14",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 14, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 14, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "face pulls 10 kg 2 sets x 6, face pull 35 kg 2 sets x 13, ab crunches 5 x 13",
+    "expected": "[{\"exercise\": \"face_pull\", \"sets\": 2, \"reps\": 6, \"weight_kg\": 10}, {\"exercise\": \"face_pull\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 35}, {\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 13, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"face_pull\", \"sets\": 2, \"reps\": 6, \"weight_kg\": 10}, {\"exercise\": \"face_pull\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 35}, {\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 13, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "bicep curls: 5 sets of 15, 40 kg",
+    "expected": "[{\"exercise\": \"bicep_curl\", \"sets\": 5, \"reps\": 15, \"weight_kg\": 40}]",
+    "output": "[{\"exercise\": \"bicep_curl\", \"sets\": 5, \"reps\": 15, \"weight_kg\": 40}]",
+    "correct": true
+   },
+   {
+    "question": "did hamstring curls 5x11 at 30kg, did ab crunches 5x12, ab crunches 3 x 12",
+    "expected": "[{\"exercise\": \"leg_curl\", \"sets\": 5, \"reps\": 11, \"weight_kg\": 30}, {\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 12, \"weight_kg\": null}, {\"exercise\": \"crunch\", \"sets\": 3, \"reps\": 12, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"leg_curl\", \"sets\": 5, \"reps\": 11, \"weight_kg\": 30}, {\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 12, \"weight_kg\": null}, {\"exercise\": \"crunch\", \"sets\": 3, \"reps\": 12, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "3 sets of side raises, 10 reps with 20 kg, shrugs 100 kg 5 sets x 6, bench press 95 kg 3 sets x 13",
+    "expected": "[{\"exercise\": \"lateral_raise\", \"sets\": 3, \"reps\": 10, \"weight_kg\": 20}, {\"exercise\": \"shrug\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 100}, {\"exercise\": \"bench_press\", \"sets\": 3, \"reps\": 13, \"weight_kg\": 95}]",
+    "output": "[{\"exercise\": \"lateral_raise\", \"sets\": 3, \"reps\": 10, \"weight_kg\": 20}, {\"exercise\": \"shrug\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 100}, {\"exercise\": \"bench_press\", \"sets\": 3, \"reps\": 13, \"weight_kg\": 95}]",
+    "correct": true
+   },
+   {
+    "question": "did side lateral raises 2x6 at 15kg",
+    "expected": "[{\"exercise\": \"lateral_raise\", \"sets\": 2, \"reps\": 6, \"weight_kg\": 15}]",
+    "output": "[{\"exercise\": \"lateral_raise\", \"sets\": 2, \"reps\": 6, \"weight_kg\": 15}]",
+    "correct": true
+   },
+   {
+    "question": "ab crunches 2 x 9",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 2, \"reps\": 9, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"crunch\", \"sets\": 2, \"reps\": 9, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "3 sets of leg extension, 6 reps with 20 kg",
+    "expected": "[{\"exercise\": \"leg_extension\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 20}]",
+    "output": "[{\"exercise\": \"leg_extension\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 20}]",
+    "correct": true
+   },
+   {
+    "question": "3 sets of leg press, 6 reps with 225 kg",
+    "expected": "[{\"exercise\": \"leg_press\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 225}]",
+    "output": "[{\"exercise\": \"leg_press\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 225}]",
+    "correct": true
+   },
+   {
+    "question": "leg press 150 kg 2 sets x 15, 4 sets of barbell squat, 14 reps with 75 kg, 4 sets of face pull, 15 reps with 25 kg",
+    "expected": "[{\"exercise\": \"leg_press\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 150}, {\"exercise\": \"squat\", \"sets\": 4, \"reps\": 14, \"weight_kg\": 75}, {\"exercise\": \"face_pull\", \"sets\": 4, \"reps\": 15, \"weight_kg\": 25}]",
+    "output": "[{\"exercise\": \"leg_press\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 150}, {\"exercise\": \"squat\", \"sets\": 4, \"reps\": 14, \"weight_kg\": 75}, {\"exercise\": \"face_pull\", \"sets\": 4, \"reps\": 15, \"weight_kg\": 25}]",
+    "correct": true
+   },
+   {
+    "question": "did ab crunches 4x7",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 7, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 7, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "bicep curls: 5 sets of 7, 35 kg, 5 sets of dips, 5 reps, did calves 4x12 at 90kg",
+    "expected": "[{\"exercise\": \"bicep_curl\", \"sets\": 5, \"reps\": 7, \"weight_kg\": 35}, {\"exercise\": \"dips\", \"sets\": 5, \"reps\": 5, \"weight_kg\": null}, {\"exercise\": \"calf_raise\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 90}]",
+    "output": "[{\"exercise\": \"bicep_curl\", \"sets\": 5, \"reps\": 7, \"weight_kg\": 35}, {\"exercise\": \"dips\", \"sets\": 5, \"reps\": 5, \"weight_kg\": null}, {\"exercise\": \"calf_raise\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 90}]",
+    "correct": true
+   },
+   {
+    "question": "did face pulls 5x9 at 35kg, barbell bench press 110 kg 5 sets x 7, 3 sets of chin ups, 5 reps",
+    "expected": "[{\"exercise\": \"face_pull\", \"sets\": 5, \"reps\": 9, \"weight_kg\": 35}, {\"exercise\": \"bench_press\", \"sets\": 5, \"reps\": 7, \"weight_kg\": 110}, {\"exercise\": \"pull_up\", \"sets\": 3, \"reps\": 5, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"face_pull\", \"sets\": 5, \"reps\": 9, \"weight_kg\": 35}, {\"exercise\": \"bench_press\", \"sets\": 5, \"reps\": 7, \"weight_kg\": 110}, {\"exercise\": \"pull_up\", \"sets\": 3, \"reps\": 5, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "2 sets of deadlifts, 13 reps with 180 kg",
+    "expected": "[{\"exercise\": \"deadlift\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 180}]",
+    "output": "[{\"exercise\": \"deadlift\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 180}]",
+    "correct": true
+   },
+   {
+    "question": "did leg extension 3x9 at 60kg, did pushdown 5x6 at 10kg, pushups 2 x 13",
+    "expected": "[{\"exercise\": \"leg_extension\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 60}, {\"exercise\": \"tricep_pushdown\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 10}, {\"exercise\": \"push_up\", \"sets\": 2, \"reps\": 13, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"leg_extension\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 60}, {\"exercise\": \"tricep_pushdown\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 10}, {\"exercise\": \"push_up\", \"sets\": 2, \"reps\": 13, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "2 sets of hamstring curls, 14 reps with 65 kg, did cable pulldown 3x5 at 35kg",
+    "expected": "[{\"exercise\": \"leg_curl\", \"sets\": 2, \"reps\": 14, \"weight_kg\": 65}, {\"exercise\": \"lat_pulldown\", \"sets\": 3, \"reps\": 5, \"weight_kg\": 35}]",
+    "output": "[{\"exercise\": \"leg_curl\", \"sets\": 2, \"reps\": 14, \"weight_kg\": 65}, {\"exercise\": \"lat_pulldown\", \"sets\": 3, \"reps\": 5, \"weight_kg\": 35}]",
+    "correct": true
+   },
+   {
+    "question": "leg press: 3 sets of 9, 295 kg, 3 sets of barbell squat, 6 reps with 45 kg, hip thrusts: 2 sets of 9, 70 kg",
+    "expected": "[{\"exercise\": \"leg_press\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 295}, {\"exercise\": \"squat\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 45}, {\"exercise\": \"hip_thrust\", \"sets\": 2, \"reps\": 9, \"weight_kg\": 70}]",
+    "output": "[{\"exercise\": \"leg_press\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 295}, {\"exercise\": \"squat\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 45}, {\"exercise\": \"hip_thrust\", \"sets\": 2, \"reps\": 9, \"weight_kg\": 70}]",
+    "correct": true
+   },
+   {
+    "question": "2 sets of cable pulldown, 14 reps with 40 kg, romanian deadlift: 5 sets of 15, 130 kg, biceps curls 20 kg 4 sets x 8",
+    "expected": "[{\"exercise\": \"lat_pulldown\", \"sets\": 2, \"reps\": 14, \"weight_kg\": 40}, {\"exercise\": \"romanian_deadlift\", \"sets\": 5, \"reps\": 15, \"weight_kg\": 130}, {\"exercise\": \"bicep_curl\", \"sets\": 4, \"reps\": 8, \"weight_kg\": 20}]",
+    "output": "[{\"exercise\": \"lat_pulldown\", \"sets\": 2, \"reps\": 14, \"weight_kg\": 40}, {\"exercise\": \"romanian_deadlift\", \"sets\": 5, \"reps\": 15, \"weight_kg\": 130}, {\"exercise\": \"bicep_curl\", \"sets\": 4, \"reps\": 8, \"weight_kg\": 20}]",
+    "correct": true
+   },
+   {
+    "question": "parallel bar dips 5 x 11, pullups: 3 sets of 8, did hip thrusts 5x10 at 75kg",
+    "expected": "[{\"exercise\": \"dips\", \"sets\": 5, \"reps\": 11, \"weight_kg\": null}, {\"exercise\": \"pull_up\", \"sets\": 3, \"reps\": 8, \"weight_kg\": null}, {\"exercise\": \"hip_thrust\", \"sets\": 5, \"reps\": 10, \"weight_kg\": 75}]",
+    "output": "[{\"exercise\": \"dips\", \"sets\": 5, \"reps\": 11, \"weight_kg\": null}, {\"exercise\": \"pull_up\", \"sets\": 3, \"reps\": 8, \"weight_kg\": null}, {\"exercise\": \"hip_thrust\", \"sets\": 5, \"reps\": 10, \"weight_kg\": 75}]",
+    "correct": true
+   },
+   {
+    "question": "dips 3 x 10, side raises 5 kg 4 sets x 6, 5 sets of calves, 10 reps with 40 kg",
+    "expected": "[{\"exercise\": \"dips\", \"sets\": 3, \"reps\": 10, \"weight_kg\": null}, {\"exercise\": \"lateral_raise\", \"sets\": 4, \"reps\": 6, \"weight_kg\": 5}, {\"exercise\": \"calf_raise\", \"sets\": 5, \"reps\": 10, \"weight_kg\": 40}]",
+    "output": "[{\"exercise\": \"dips\", \"sets\": 3, \"reps\": 10, \"weight_kg\": null}, {\"exercise\": \"lateral_raise\", \"sets\": 4, \"reps\": 6, \"weight_kg\": 5}, {\"exercise\": \"calf_raise\", \"sets\": 5, \"reps\": 10, \"weight_kg\": 40}]",
+    "correct": true
+   },
+   {
+    "question": "calves: 3 sets of 13, 60 kg, 3 sets of pull ups, 8 reps, shrugs 35 kg 3 sets x 5",
+    "expected": "[{\"exercise\": \"calf_raise\", \"sets\": 3, \"reps\": 13, \"weight_kg\": 60}, {\"exercise\": \"pull_up\", \"sets\": 3, \"reps\": 8, \"weight_kg\": null}, {\"exercise\": \"shrug\", \"sets\": 3, \"reps\": 5, \"weight_kg\": 35}]",
+    "output": "[{\"exercise\": \"calf_raise\", \"sets\": 3, \"reps\": 13, \"weight_kg\": 60}, {\"exercise\": \"pull_up\", \"sets\": 3, \"reps\": 8, \"weight_kg\": null}, {\"exercise\": \"shrug\", \"sets\": 3, \"reps\": 5, \"weight_kg\": 35}]",
+    "correct": true
+   },
+   {
+    "question": "did bench 5x9 at 60kg, hip thrust 60 kg 5 sets x 6, face pull 25 kg 5 sets x 11",
+    "expected": "[{\"exercise\": \"bench_press\", \"sets\": 5, \"reps\": 9, \"weight_kg\": 60}, {\"exercise\": \"hip_thrust\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 60}, {\"exercise\": \"face_pull\", \"sets\": 5, \"reps\": 11, \"weight_kg\": 25}]",
+    "output": "[{\"exercise\": \"bench_press\", \"sets\": 5, \"reps\": 9, \"weight_kg\": 60}, {\"exercise\": \"hip_thrust\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 60}, {\"exercise\": \"face_pull\", \"sets\": 5, \"reps\": 11, \"weight_kg\": 25}]",
+    "correct": true
+   },
+   {
+    "question": "did crunches 5x15",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 15, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 15, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "did hamstring curls 2x10 at 45kg, 3 sets of barbell squat, 9 reps with 80 kg, pushdown: 4 sets of 5, 15 kg",
+    "expected": "[{\"exercise\": \"leg_curl\", \"sets\": 2, \"reps\": 10, \"weight_kg\": 45}, {\"exercise\": \"squat\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 80}, {\"exercise\": \"tricep_pushdown\", \"sets\": 4, \"reps\": 5, \"weight_kg\": 15}]",
+    "output": "[{\"exercise\": \"leg_curl\", \"sets\": 2, \"reps\": 10, \"weight_kg\": 45}, {\"exercise\": \"squat\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 80}, {\"exercise\": \"tricep_pushdown\", \"sets\": 4, \"reps\": 5, \"weight_kg\": 15}]",
+    "correct": true
+   },
+   {
+    "question": "side raises: 2 sets of 12, 15 kg, face pull: 4 sets of 12, 40 kg, barbell row 65 kg 5 sets x 6",
+    "expected": "[{\"exercise\": \"lateral_raise\", \"sets\": 2, \"reps\": 12, \"weight_kg\": 15}, {\"exercise\": \"face_pull\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 40}, {\"exercise\": \"barbell_row\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 65}]",
+    "output": "[{\"exercise\": \"lateral_raise\", \"sets\": 2, \"reps\": 12, \"weight_kg\": 15}, {\"exercise\": \"face_pull\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 40}, {\"exercise\": \"barbell_row\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 65}]",
+    "correct": true
+   },
+   {
+    "question": "shoulder press: 3 sets of 12, 65 kg, 4 sets of leg curl, 8 reps with 80 kg, parallel bar dips 2 x 8",
+    "expected": "[{\"exercise\": \"shoulder_press\", \"sets\": 3, \"reps\": 12, \"weight_kg\": 65}, {\"exercise\": \"leg_curl\", \"sets\": 4, \"reps\": 8, \"weight_kg\": 80}, {\"exercise\": \"dips\", \"sets\": 2, \"reps\": 8, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"shoulder_press\", \"sets\": 3, \"reps\": 12, \"weight_kg\": 65}, {\"exercise\": \"leg_curl\", \"sets\": 4, \"reps\": 8, \"weight_kg\": 80}, {\"exercise\": \"dips\", \"sets\": 2, \"reps\": 8, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "did shoulder press 4x8 at 35kg, 5 sets of shoulder press, 5 reps with 20 kg, rows 60 kg 2 sets x 13",
+    "expected": "[{\"exercise\": \"shoulder_press\", \"sets\": 4, \"reps\": 8, \"weight_kg\": 35}, {\"exercise\": \"shoulder_press\", \"sets\": 5, \"reps\": 5, \"weight_kg\": 20}, {\"exercise\": \"barbell_row\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 60}]",
+    "output": "[{\"exercise\": \"shoulder_press\", \"sets\": 4, \"reps\": 8, \"weight_kg\": 35}, {\"exercise\": \"shoulder_press\", \"sets\": 5, \"reps\": 5, \"weight_kg\": 20}, {\"exercise\": \"barbell_row\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 60}]",
+    "correct": true
+   },
+   {
+    "question": "5 sets of leg extensions, 5 reps with 75 kg, triceps extensions: 3 sets of 9, 10 kg",
+    "expected": "[{\"exercise\": \"leg_extension\", \"sets\": 5, \"reps\": 5, \"weight_kg\": 75}, {\"exercise\": \"tricep_pushdown\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 10}]",
+    "output": "[{\"exercise\": \"leg_extension\", \"sets\": 5, \"reps\": 5, \"weight_kg\": 75}, {\"exercise\": \"tricep_pushdown\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 10}]",
+    "correct": true
+   },
+   {
+    "question": "did deadlift 4x6 at 140kg",
+    "expected": "[{\"exercise\": \"deadlift\", \"sets\": 4, \"reps\": 6, \"weight_kg\": 140}]",
+    "output": "[{\"exercise\": \"deadlift\", \"sets\": 4, \"reps\": 6, \"weight_kg\": 140}]",
+    "correct": true
+   },
+   {
+    "question": "barbell shrugs: 5 sets of 5, 30 kg, did lateral raises 2x12 at 15kg",
+    "expected": "[{\"exercise\": \"shrug\", \"sets\": 5, \"reps\": 5, \"weight_kg\": 30}, {\"exercise\": \"lateral_raise\", \"sets\": 2, \"reps\": 12, \"weight_kg\": 15}]",
+    "output": "[{\"exercise\": \"shrug\", \"sets\": 5, \"reps\": 5, \"weight_kg\": 30}, {\"exercise\": \"lateral_raise\", \"sets\": 2, \"reps\": 12, \"weight_kg\": 15}]",
+    "correct": true
+   },
+   {
+    "question": "did crunches 5x14, did calf raises 2x11 at 25kg",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 14, \"weight_kg\": null}, {\"exercise\": \"calf_raise\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 25}]",
+    "output": "[{\"exercise\": \"crunch\", \"sets\": 5, \"reps\": 14, \"weight_kg\": null}, {\"exercise\": \"calf_raise\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 25}]",
+    "correct": true
+   },
+   {
+    "question": "hamstring curls: 5 sets of 12, 60 kg",
+    "expected": "[{\"exercise\": \"leg_curl\", \"sets\": 5, \"reps\": 12, \"weight_kg\": 60}]",
+    "output": "[{\"exercise\": \"leg_curl\", \"sets\": 5, \"reps\": 12, \"weight_kg\": 60}]",
+    "correct": true
+   },
+   {
+    "question": "dips: 2 sets of 9, did barbell shrugs 4x11 at 65kg, barbell row: 5 sets of 15, 55 kg",
+    "expected": "[{\"exercise\": \"dips\", \"sets\": 2, \"reps\": 9, \"weight_kg\": null}, {\"exercise\": \"shrug\", \"sets\": 4, \"reps\": 11, \"weight_kg\": 65}, {\"exercise\": \"barbell_row\", \"sets\": 5, \"reps\": 15, \"weight_kg\": 55}]",
+    "output": "[{\"exercise\": \"dips\", \"sets\": 2, \"reps\": 9, \"weight_kg\": null}, {\"exercise\": \"shrug\", \"sets\": 4, \"reps\": 11, \"weight_kg\": 65}, {\"exercise\": \"barbell_row\", \"sets\": 5, \"reps\": 15, \"weight_kg\": 55}]",
+    "correct": true
+   },
+   {
+    "question": "did leg press machine 2x5 at 255kg, did deadlifts 3x9 at 170kg",
+    "expected": "[{\"exercise\": \"leg_press\", \"sets\": 2, \"reps\": 5, \"weight_kg\": 255}, {\"exercise\": \"deadlift\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 170}]",
+    "output": "[{\"exercise\": \"leg_press\", \"sets\": 2, \"reps\": 5, \"weight_kg\": 255}, {\"exercise\": \"deadlift\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 170}]",
+    "correct": true
+   },
+   {
+    "question": "4 sets of ab crunches, 14 reps, did calf raises 4x5 at 95kg",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 14, \"weight_kg\": null}, {\"exercise\": \"calf_raise\", \"sets\": 4, \"reps\": 5, \"weight_kg\": 95}]",
+    "output": "[{\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 14, \"weight_kg\": null}, {\"exercise\": \"calf_raise\", \"sets\": 4, \"reps\": 5, \"weight_kg\": 95}]",
+    "correct": true
+   },
+   {
+    "question": "3 sets of triceps extensions, 5 reps with 40 kg, 3 sets of pushups, 15 reps",
+    "expected": "[{\"exercise\": \"tricep_pushdown\", \"sets\": 3, \"reps\": 5, \"weight_kg\": 40}, {\"exercise\": \"push_up\", \"sets\": 3, \"reps\": 15, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"tricep_pushdown\", \"sets\": 3, \"reps\": 5, \"weight_kg\": 40}, {\"exercise\": \"push_up\", \"sets\": 3, \"reps\": 15, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "did cable pulldown 2x11 at 75kg, crunches: 4 sets of 15",
+    "expected": "[{\"exercise\": \"lat_pulldown\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 75}, {\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 15, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"lat_pulldown\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 75}, {\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 15, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "hip thrusts 160 kg 5 sets x 9, did crunches 3x8, 5 sets of biceps curls, 10 reps with 30 kg",
+    "expected": "[{\"exercise\": \"hip_thrust\", \"sets\": 5, \"reps\": 9, \"weight_kg\": 160}, {\"exercise\": \"crunch\", \"sets\": 3, \"reps\": 8, \"weight_kg\": null}, {\"exercise\": \"bicep_curl\", \"sets\": 5, \"reps\": 10, \"weight_kg\": 30}]",
+    "output": "[{\"exercise\": \"hip_thrust\", \"sets\": 5, \"reps\": 9, \"weight_kg\": 160}, {\"exercise\": \"crunch\", \"sets\": 3, \"reps\": 8, \"weight_kg\": null}, {\"exercise\": \"bicep_curl\", \"sets\": 5, \"reps\": 10, \"weight_kg\": 30}]",
+    "correct": true
+   },
+   {
+    "question": "pull ups: 5 sets of 5",
+    "expected": "[{\"exercise\": \"pull_up\", \"sets\": 5, \"reps\": 5, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"pull_up\", \"sets\": 5, \"reps\": 5, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "side raises: 4 sets of 5, 5 kg, 5 sets of chin ups, 6 reps, hip thrusts: 5 sets of 12, 110 kg",
+    "expected": "[{\"exercise\": \"lateral_raise\", \"sets\": 4, \"reps\": 5, \"weight_kg\": 5}, {\"exercise\": \"pull_up\", \"sets\": 5, \"reps\": 6, \"weight_kg\": null}, {\"exercise\": \"hip_thrust\", \"sets\": 5, \"reps\": 12, \"weight_kg\": 110}]",
+    "output": "[{\"exercise\": \"lateral_raise\", \"sets\": 4, \"reps\": 5, \"weight_kg\": 5}, {\"exercise\": \"pull_up\", \"sets\": 5, \"reps\": 6, \"weight_kg\": null}, {\"exercise\": \"hip_thrust\", \"sets\": 5, \"reps\": 12, \"weight_kg\": 110}]",
+    "correct": true
+   },
+   {
+    "question": "2 sets of face pulls, 13 reps with 30 kg",
+    "expected": "[{\"exercise\": \"face_pull\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 30}]",
+    "output": "[{\"exercise\": \"face_pull\", \"sets\": 2, \"reps\": 13, \"weight_kg\": 30}]",
+    "correct": true
+   },
+   {
+    "question": "5 sets of side raises, 14 reps with 5 kg, 3 sets of face pull, 12 reps with 15 kg, bicep curls: 4 sets of 8, 25 kg",
+    "expected": "[{\"exercise\": \"lateral_raise\", \"sets\": 5, \"reps\": 14, \"weight_kg\": 5}, {\"exercise\": \"face_pull\", \"sets\": 3, \"reps\": 12, \"weight_kg\": 15}, {\"exercise\": \"bicep_curl\", \"sets\": 4, \"reps\": 8, \"weight_kg\": 25}]",
+    "output": "[{\"exercise\": \"lateral_raise\", \"sets\": 5, \"reps\": 14, \"weight_kg\": 5}, {\"exercise\": \"face_pull\", \"sets\": 3, \"reps\": 12, \"weight_kg\": 15}, {\"exercise\": \"bicep_curl\", \"sets\": 4, \"reps\": 8, \"weight_kg\": 25}]",
+    "correct": true
+   },
+   {
+    "question": "pushups 5 x 8, did lunges 5x9 at 45kg",
+    "expected": "[{\"exercise\": \"push_up\", \"sets\": 5, \"reps\": 8, \"weight_kg\": null}, {\"exercise\": \"lunge\", \"sets\": 5, \"reps\": 9, \"weight_kg\": 45}]",
+    "output": "[{\"exercise\": \"push_up\", \"sets\": 5, \"reps\": 8, \"weight_kg\": null}, {\"exercise\": \"lunge\", \"sets\": 5, \"reps\": 9, \"weight_kg\": 45}]",
+    "correct": true
+   },
+   {
+    "question": "did parallel bar dips 5x7, push ups 5 x 5, walking lunges 30 kg 5 sets x 14",
+    "expected": "[{\"exercise\": \"dips\", \"sets\": 5, \"reps\": 7, \"weight_kg\": null}, {\"exercise\": \"push_up\", \"sets\": 5, \"reps\": 5, \"weight_kg\": null}, {\"exercise\": \"lunge\", \"sets\": 5, \"reps\": 14, \"weight_kg\": 30}]",
+    "output": "[{\"exercise\": \"dips\", \"sets\": 5, \"reps\": 7, \"weight_kg\": null}, {\"exercise\": \"push_up\", \"sets\": 5, \"reps\": 5, \"weight_kg\": null}, {\"exercise\": \"lunge\", \"sets\": 5, \"reps\": 14, \"weight_kg\": 30}]",
+    "correct": true
+   },
+   {
+    "question": "shoulder press 45 kg 4 sets x 9",
+    "expected": "[{\"exercise\": \"shoulder_press\", \"sets\": 4, \"reps\": 9, \"weight_kg\": 45}]",
+    "output": "[{\"exercise\": \"shoulder_press\", \"sets\": 4, \"reps\": 9, \"weight_kg\": 45}]",
+    "correct": true
+   },
+   {
+    "question": "hip thrust 75 kg 4 sets x 11, 5 sets of lunges, 12 reps with 55 kg",
+    "expected": "[{\"exercise\": \"hip_thrust\", \"sets\": 4, \"reps\": 11, \"weight_kg\": 75}, {\"exercise\": \"lunge\", \"sets\": 5, \"reps\": 12, \"weight_kg\": 55}]",
+    "output": "[{\"exercise\": \"hip_thrust\", \"sets\": 4, \"reps\": 11, \"weight_kg\": 75}, {\"exercise\": \"lunge\", \"sets\": 5, \"reps\": 12, \"weight_kg\": 55}]",
+    "correct": true
+   },
+   {
+    "question": "cable pulldown: 4 sets of 12, 65 kg, hamstring curls: 4 sets of 12, 40 kg, 2 sets of biceps curls, 8 reps with 20 kg",
+    "expected": "[{\"exercise\": \"lat_pulldown\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 65}, {\"exercise\": \"leg_curl\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 40}, {\"exercise\": \"bicep_curl\", \"sets\": 2, \"reps\": 8, \"weight_kg\": 20}]",
+    "output": "[{\"exercise\": \"lat_pulldown\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 65}, {\"exercise\": \"leg_curl\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 40}, {\"exercise\": \"bicep_curl\", \"sets\": 2, \"reps\": 8, \"weight_kg\": 20}]",
+    "correct": true
+   },
+   {
+    "question": "did deadlift 3x9 at 75kg, 3 sets of calves, 13 reps with 120 kg",
+    "expected": "[{\"exercise\": \"deadlift\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 75}, {\"exercise\": \"calf_raise\", \"sets\": 3, \"reps\": 13, \"weight_kg\": 120}]",
+    "output": "[{\"exercise\": \"deadlift\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 75}, {\"exercise\": \"calf_raise\", \"sets\": 3, \"reps\": 13, \"weight_kg\": 120}]",
+    "correct": true
+   },
+   {
+    "question": "did ab crunches 2x12, romanian deadlifts 140 kg 2 sets x 15, crunches 4 x 5",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 2, \"reps\": 12, \"weight_kg\": null}, {\"exercise\": \"romanian_deadlift\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 140}, {\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 5, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"crunch\", \"sets\": 2, \"reps\": 12, \"weight_kg\": null}, {\"exercise\": \"romanian_deadlift\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 140}, {\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 5, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "did walking lunges 5x6 at 35kg, did squats 2x15 at 90kg, did pull ups 4x12",
+    "expected": "[{\"exercise\": \"lunge\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 35}, {\"exercise\": \"squat\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 90}, {\"exercise\": \"pull_up\", \"sets\": 4, \"reps\": 12, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"lunge\", \"sets\": 5, \"reps\": 6, \"weight_kg\": 35}, {\"exercise\": \"squat\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 90}, {\"exercise\": \"pull_up\", \"sets\": 4, \"reps\": 12, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "2 sets of barbell bench press, 12 reps with 75 kg",
+    "expected": "[{\"exercise\": \"bench_press\", \"sets\": 2, \"reps\": 12, \"weight_kg\": 75}]",
+    "output": "[{\"exercise\": \"bench_press\", \"sets\": 2, \"reps\": 12, \"weight_kg\": 75}]",
+    "correct": true
+   },
+   {
+    "question": "shoulder press 55 kg 3 sets x 5",
+    "expected": "[{\"exercise\": \"shoulder_press\", \"sets\": 3, \"reps\": 5, \"weight_kg\": 55}]",
+    "output": "[{\"exercise\": \"shoulder_press\", \"sets\": 3, \"reps\": 5, \"weight_kg\": 55}]",
+    "correct": true
+   },
+   {
+    "question": "did ab crunches 4x9, did squats 5x13 at 155kg",
+    "expected": "[{\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 9, \"weight_kg\": null}, {\"exercise\": \"squat\", \"sets\": 5, \"reps\": 13, \"weight_kg\": 155}]",
+    "output": "[{\"exercise\": \"crunch\", \"sets\": 4, \"reps\": 9, \"weight_kg\": null}, {\"exercise\": \"squat\", \"sets\": 5, \"reps\": 13, \"weight_kg\": 155}]",
+    "correct": true
+   },
+   {
+    "question": "pushdown 50 kg 4 sets x 13, leg extension: 2 sets of 11, 75 kg",
+    "expected": "[{\"exercise\": \"tricep_pushdown\", \"sets\": 4, \"reps\": 13, \"weight_kg\": 50}, {\"exercise\": \"leg_extension\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 75}]",
+    "output": "[{\"exercise\": \"tricep_pushdown\", \"sets\": 4, \"reps\": 13, \"weight_kg\": 50}, {\"exercise\": \"leg_extension\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 75}]",
+    "correct": true
+   },
+   {
+    "question": "lat pulldown 35 kg 3 sets x 6, RDL 75 kg 4 sets x 12",
+    "expected": "[{\"exercise\": \"lat_pulldown\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 35}, {\"exercise\": \"romanian_deadlift\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 75}]",
+    "output": "[{\"exercise\": \"lat_pulldown\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 35}, {\"exercise\": \"romanian_deadlift\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 75}]",
+    "correct": true
+   },
+   {
+    "question": "3 sets of leg extensions, 6 reps with 65 kg, cable pulldown: 2 sets of 9, 40 kg, 5 sets of pushups, 13 reps",
+    "expected": "[{\"exercise\": \"leg_extension\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 65}, {\"exercise\": \"lat_pulldown\", \"sets\": 2, \"reps\": 9, \"weight_kg\": 40}, {\"exercise\": \"push_up\", \"sets\": 5, \"reps\": 13, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"leg_extension\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 65}, {\"exercise\": \"lat_pulldown\", \"sets\": 2, \"reps\": 9, \"weight_kg\": 40}, {\"exercise\": \"push_up\", \"sets\": 5, \"reps\": 13, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "did biceps curls 5x13 at 20kg",
+    "expected": "[{\"exercise\": \"bicep_curl\", \"sets\": 5, \"reps\": 13, \"weight_kg\": 20}]",
+    "output": "[{\"exercise\": \"bicep_curl\", \"sets\": 5, \"reps\": 13, \"weight_kg\": 20}]",
+    "correct": true
+   },
+   {
+    "question": "dips: 4 sets of 5",
+    "expected": "[{\"exercise\": \"dips\", \"sets\": 4, \"reps\": 5, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"dips\", \"sets\": 4, \"reps\": 5, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "shrugs: 2 sets of 15, 25 kg, leg extension: 4 sets of 7, 25 kg, did dips 3x8",
+    "expected": "[{\"exercise\": \"shrug\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 25}, {\"exercise\": \"leg_extension\", \"sets\": 4, \"reps\": 7, \"weight_kg\": 25}, {\"exercise\": \"dips\", \"sets\": 3, \"reps\": 8, \"weight_kg\": null}]",
+    "output": "[{\"exercise\": \"shrug\", \"sets\": 2, \"reps\": 15, \"weight_kg\": 25}, {\"exercise\": \"leg_extension\", \"sets\": 4, \"reps\": 7, \"weight_kg\": 25}, {\"exercise\": \"dips\", \"sets\": 3, \"reps\": 8, \"weight_kg\": null}]",
+    "correct": true
+   },
+   {
+    "question": "leg press 90 kg 3 sets x 9, did leg extensions 5x8 at 65kg, did lateral raises 4x12 at 15kg",
+    "expected": "[{\"exercise\": \"leg_press\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 90}, {\"exercise\": \"leg_extension\", \"sets\": 5, \"reps\": 8, \"weight_kg\": 65}, {\"exercise\": \"lateral_raise\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 15}]",
+    "output": "[{\"exercise\": \"leg_press\", \"sets\": 3, \"reps\": 9, \"weight_kg\": 90}, {\"exercise\": \"leg_extension\", \"sets\": 5, \"reps\": 8, \"weight_kg\": 65}, {\"exercise\": \"lateral_raise\", \"sets\": 4, \"reps\": 12, \"weight_kg\": 15}]",
+    "correct": true
+   },
+   {
+    "question": "leg extension: 2 sets of 11, 70 kg",
+    "expected": "[{\"exercise\": \"leg_extension\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 70}]",
+    "output": "[{\"exercise\": \"leg_extension\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 70}]",
+    "correct": true
+   },
+   {
+    "question": "3 sets of rows, 6 reps with 75 kg, hip thrust: 4 sets of 13, 105 kg, deadlifts 190 kg 2 sets x 11",
+    "expected": "[{\"exercise\": \"barbell_row\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 75}, {\"exercise\": \"hip_thrust\", \"sets\": 4, \"reps\": 13, \"weight_kg\": 105}, {\"exercise\": \"deadlift\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 190}]",
+    "output": "[{\"exercise\": \"barbell_row\", \"sets\": 3, \"reps\": 6, \"weight_kg\": 75}, {\"exercise\": \"hip_thrust\", \"sets\": 4, \"reps\": 13, \"weight_kg\": 105}, {\"exercise\": \"deadlift\", \"sets\": 2, \"reps\": 11, \"weight_kg\": 190}]",
+    "correct": true
+   },
+   {
+    "question": "cable pulldown: 3 sets of 11, 25 kg, did standing calf raises 5x11 at 120kg, calves: 3 sets of 13, 110 kg",
+    "expected": "[{\"exercise\": \"lat_pulldown\", \"sets\": 3, \"reps\": 11, \"weight_kg\": 25}, {\"exercise\": \"calf_raise\", \"sets\": 5, \"reps\": 11, \"weight_kg\": 120}, {\"exercise\": \"calf_raise\", \"sets\": 3, \"reps\": 13, \"weight_kg\": 110}]",
+    "output": "[{\"exercise\": \"lat_pulldown\", \"sets\": 3, \"reps\": 11, \"weight_kg\": 25}, {\"exercise\": \"calf_raise\", \"sets\": 5, \"reps\": 11, \"weight_kg\": 120}, {\"exercise\": \"calf_raise\", \"sets\": 3, \"reps\": 13, \"weight_kg\": 110}]",
+    "correct": true
+   }
+  ],
+  "task_b": [
+   {
+    "question": "muscles for bench",
+    "expected": "Primary muscles: chest\nSecondary muscles: triceps, front deltoids",
+    "output": "Primary muscles: chest\nSecondary muscles: triceps, front deltoids",
+    "correct": true
+   },
+   {
+    "question": "biceps curls",
+    "expected": "Primary muscles: biceps\nSecondary muscles: forearms",
+    "output": "Primary muscles: biceps\nSecondary muscles: forearms",
+    "correct": true
+   },
+   {
+    "question": "Which muscles does the exercise \"standing calf raises\" work?",
+    "expected": "Primary muscles: calves\nSecondary muscles: none significant",
+    "output": "Primary muscles: calves\nSecondary muscles: none significant",
+    "correct": true
+   },
+   {
+    "question": "barbell squat: what does it train?",
+    "expected": "Primary muscles: quadriceps, glutes\nSecondary muscles: hamstrings, lower back",
+    "output": "Primary muscles: quadriceps, glutes\nSecondary muscles: hamstrings, lower back",
+    "correct": true
+   },
+   {
+    "question": "Which muscles does the exercise \"leg press\" work?",
+    "expected": "Primary muscles: quadriceps\nSecondary muscles: glutes",
+    "output": "Primary muscles: quadriceps\nSecondary muscles: glutes",
+    "correct": true
+   },
+   {
+    "question": "biceps curls: what does it train?",
+    "expected": "Primary muscles: biceps\nSecondary muscles: forearms",
+    "output": "Primary muscles: biceps\nSecondary muscles: forearms",
+    "correct": true
+   },
+   {
+    "question": "dips: what does it train?",
+    "expected": "Primary muscles: triceps, chest\nSecondary muscles: front deltoids",
+    "output": "Primary muscles: triceps, chest\nSecondary muscles: front deltoids",
+    "correct": true
+   },
+   {
+    "question": "Which muscles does the exercise \"bicep curls\" work?",
+    "expected": "Primary muscles: biceps\nSecondary muscles: forearms",
+    "output": "Primary muscles: biceps\nSecondary muscles: forearms",
+    "correct": true
+   },
+   {
+    "question": "dips",
+    "expected": "Primary muscles: triceps, chest\nSecondary muscles: front deltoids",
+    "output": "Primary muscles: triceps, chest\nSecondary muscles: front deltoids",
+    "correct": true
+   },
+   {
+    "question": "pull ups",
+    "expected": "Primary muscles: lats\nSecondary muscles: biceps, mid back",
+    "output": "Primary muscles: lats\nSecondary muscles: biceps, mid back",
+    "correct": true
+   },
+   {
+    "question": "shoulder press: what does it train?",
+    "expected": "Primary muscles: deltoids\nSecondary muscles: triceps",
+    "output": "Primary muscles: deltoids\nSecondary muscles: triceps",
+    "correct": true
+   },
+   {
+    "question": "Which muscles does the exercise \"deadlifts\" work?",
+    "expected": "Primary muscles: hamstrings, glutes, lower back\nSecondary muscles: trapezius, forearms",
+    "output": "Primary muscles: hamstrings, glutes, lower back\nSecondary muscles: trapezius, forearms",
+    "correct": true
+   },
+   {
+    "question": "leg curl",
+    "expected": "Primary muscles: hamstrings\nSecondary muscles: calves",
+    "output": "Primary muscles: hamstrings\nSecondary muscles: calves",
+    "correct": true
+   },
+   {
+    "question": "muscles for deadlifts",
+    "expected": "Primary muscles: hamstrings, glutes, lower back\nSecondary muscles: trapezius, forearms",
+    "output": "Primary muscles: hamstrings, glutes, lower back\nSecondary muscles: trapezius, forearms",
+    "correct": true
+   },
+   {
+    "question": "deadlifts",
+    "expected": "Primary muscles: hamstrings, glutes, lower back\nSecondary muscles: trapezius, forearms",
+    "output": "Primary muscles: hamstrings, glutes, lower back\nSecondary muscles: trapezius, forearms",
+    "correct": true
+   },
+   {
+    "question": "muscles for hip thrust",
+    "expected": "Primary muscles: glutes\nSecondary muscles: hamstrings",
+    "output": "Primary muscles: glutes\nSecondary muscles: hamstrings",
+    "correct": true
+   },
+   {
+    "question": "muscles for squat",
+    "expected": "Primary muscles: quadriceps, glutes\nSecondary muscles: hamstrings, lower back",
+    "output": "Primary muscles: quadriceps, glutes\nSecondary muscles: hamstrings, lower back",
+    "correct": true
+   },
+   {
+    "question": "muscles for standing calf raises",
+    "expected": "Primary muscles: calves\nSecondary muscles: none significant",
+    "output": "Primary muscles: calves\nSecondary muscles: none significant",
+    "correct": true
+   },
+   {
+    "question": "muscles for hamstring curls",
+    "expected": "Primary muscles: hamstrings\nSecondary muscles: calves",
+    "output": "Primary muscles: hamstrings\nSecondary muscles: calves",
+    "correct": true
+   },
+   {
+    "question": "curls",
+    "expected": "Primary muscles: biceps\nSecondary muscles: forearms",
+    "output": "Primary muscles: biceps\nSecondary muscles: forearms",
+    "correct": true
+   }
+  ]
+ }
+}
